@@ -1,0 +1,2 @@
+# Local OAuth credentials and other machine-specific secrets.
+.local/

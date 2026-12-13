@@ -1,0 +1,26 @@
+{
+  "testedOn": "2026-12-14",
+  "clientName": "MediaTracker",
+  "target": {
+    "mediaId": 21824,
+    "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+    "status": "COMPLETED",
+    "progress": 12,
+    "private": true
+  },
+  "validation": {
+    "firstHTTP": 200,
+    "firstChanged": true,
+    "firstVerified": true,
+    "secondHTTP": 200,
+    "secondChanged": false,
+    "secondReason": "Already matches; no mutation sent",
+    "sameEntryId": true,
+    "status": "COMPLETED",
+    "progress": 12,
+    "private": true,
+    "mutationCount": 1
+  },
+  "clientSecretStorage": ".local/anilist-client.json (Git ignored)",
+  "accessTokenStorage": "Memory only"
+}

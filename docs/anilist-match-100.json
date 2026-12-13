@@ -1,0 +1,2136 @@
+{
+  "researchedOn": "2026-12-13",
+  "scope": "Read-only mapping research; no AniList login or list changes",
+  "requestedHistoryRows": 100,
+  "fetchedHistoryRows": 112,
+  "usedHistoryRows": 100,
+  "sourcePages": 8,
+  "sourceSeasons": 12,
+  "sourceUniqueEpisodes": 87,
+  "automaticCandidates": {
+    "seasons": 7,
+    "historyRows": 66,
+    "uniqueEpisodes": 55
+  },
+  "initialConfiguration": {
+    "seasons": 4,
+    "historyRows": 33,
+    "uniqueEpisodes": 31
+  },
+  "excluded": {
+    "seasons": 1,
+    "historyRows": 1,
+    "uniqueEpisodes": 1
+  },
+  "publicSearchQueries": 16,
+  "allSearchesHTTP200": true,
+  "allSearchesNoGraphQLErrors": true,
+  "allMappedRowsWithinEpisodeRange": true,
+  "matchingAlgorithmImplementedForResearchOnly": true,
+  "sourceMutations": 0,
+  "anilistMutations": 0,
+  "mappingReview": {
+    "status": "accepted_by_user",
+    "date": "2026-12-13",
+    "appliesTo": "All 12 proposed DMM season mappings, including 11 AniList targets, the episode conversion rules, and one live-action exclusion",
+    "appliedToApplication": false,
+    "appliedToAniList": false
+  },
+  "mappings": [
+    {
+      "seasonId": "h50j6psj244ircdfh7ps3mzf0",
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "historyRows": 8,
+      "uniqueEpisodes": 5,
+      "observedEpisodeNames": [
+        "第5話",
+        "第4話",
+        "第3話",
+        "第2話",
+        "第1話"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 115230,
+      "anilistTitle": {
+        "native": "神之塔 -Tower of God-",
+        "romaji": "Kami no Tou: Tower of God",
+        "english": "Tower of God"
+      },
+      "anilistUrl": "https://anilist.co/anime/115230",
+      "anilistEpisodes": 13,
+      "anilistFormat": "TV",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "神之塔 -Tower of God-",
+      "initialCandidateIds": [
+        115230,
+        153406
+      ],
+      "exactCandidateIds": [
+        115230
+      ]
+    },
+    {
+      "seasonId": "e61hvntyoko1c83gjzqme64ft",
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "historyRows": 18,
+      "uniqueEpisodes": 16,
+      "observedEpisodeNames": [
+        "第16話",
+        "第15話",
+        "第14話",
+        "第13話",
+        "第12話",
+        "第11話",
+        "第10話",
+        "第9話",
+        "第8話",
+        "第7話",
+        "第6話",
+        "第5話",
+        "第4話",
+        "第3話",
+        "第2話",
+        "第1話"
+      ],
+      "classification": "initial_configuration",
+      "anilistId": 141865,
+      "anilistTitle": {
+        "native": "希灵纪元",
+        "romaji": "Xiling Jiyuan",
+        "english": "Xyrin Empire"
+      },
+      "anilistUrl": "https://anilist.co/anime/141865",
+      "anilistEpisodes": 16,
+      "anilistFormat": "ONA",
+      "rule": "alias",
+      "note": "日本語名は0候補。原題「希灵纪元」で1候補。あらすじ・登場人物・全16話が整合。原題別名または対応IDを初回に保存。",
+      "initialQuery": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "initialCandidateIds": [],
+      "exactCandidateIds": []
+    },
+    {
+      "seasonId": "uswa7c6wbnxcqg6buakxgu2ap",
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "historyRows": 6,
+      "uniqueEpisodes": 6,
+      "observedEpisodeNames": [
+        "#12",
+        "#11",
+        "#10",
+        "#09",
+        "#08",
+        "#07"
+      ],
+      "classification": "initial_configuration",
+      "anilistId": 182877,
+      "anilistTitle": {
+        "native": "監禁区域レベルX 続編",
+        "romaji": "Kankin Kuiki Level X 2nd Season",
+        "english": "Lockdown Zone: Level X Season 2"
+      },
+      "anilistUrl": "https://anilist.co/anime/182877",
+      "anilistEpisodes": 6,
+      "anilistFormat": "TV_SHORT",
+      "rule": "offset_minus_6",
+      "note": "DMMの第7～12話をAniList第2期の1～6話へ変換。作品名だけなら第1期への誤対応の恐れ。",
+      "initialQuery": "監禁区域レベルX",
+      "initialCandidateIds": [
+        180923,
+        182877
+      ],
+      "exactCandidateIds": []
+    },
+    {
+      "seasonId": "dg1e744n3wkxp05ajk38rxqfv",
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "historyRows": 6,
+      "uniqueEpisodes": 6,
+      "observedEpisodeNames": [
+        "#06",
+        "#05",
+        "#04",
+        "#03",
+        "#02",
+        "#01"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 180923,
+      "anilistTitle": {
+        "native": "監禁区域レベルX",
+        "romaji": "Kankin Kuiki Level X",
+        "english": "Lockdown Zone: Level X"
+      },
+      "anilistUrl": "https://anilist.co/anime/180923",
+      "anilistEpisodes": 6,
+      "anilistFormat": "TV_SHORT",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "監禁区域レベルX",
+      "initialCandidateIds": [
+        180923,
+        182877
+      ],
+      "exactCandidateIds": [
+        180923
+      ]
+    },
+    {
+      "seasonId": "djct3bx0gqt34b65cz1jpp0ph",
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "historyRows": 12,
+      "uniqueEpisodes": 12,
+      "observedEpisodeNames": [
+        "#12",
+        "#11",
+        "#10",
+        "#9",
+        "#8",
+        "#7",
+        "#6",
+        "#5",
+        "#4",
+        "#3",
+        "#2",
+        "#1"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 21824,
+      "anilistTitle": {
+        "native": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+        "romaji": "Time Travel Shoujo: Mari Waka to 8-nin no Kagakusha-tachi",
+        "english": "Time Travel Girl"
+      },
+      "anilistUrl": "https://anilist.co/anime/21824",
+      "anilistEpisodes": 12,
+      "anilistFormat": "TV",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "initialCandidateIds": [
+        21824
+      ],
+      "exactCandidateIds": [
+        21824
+      ]
+    },
+    {
+      "seasonId": "i82yaib0kn811tc26fpkomxpn",
+      "title": "時空の隙",
+      "season": "時空の隙",
+      "historyRows": 1,
+      "uniqueEpisodes": 1,
+      "observedEpisodeNames": [
+        "第1話"
+      ],
+      "classification": "initial_configuration",
+      "anilistId": 126367,
+      "anilistTitle": {
+        "native": "时空之隙",
+        "romaji": "Shikong Zhi Xi",
+        "english": "Rift"
+      },
+      "anilistUrl": "https://anilist.co/anime/126367",
+      "anilistEpisodes": 13,
+      "anilistFormat": "ONA",
+      "rule": "alias",
+      "note": "日本語名と繁体字名では0候補。簡体字「时空之隙」で1候補。原題・あらすじが整合。サンプルは第1話のみで、残りの話対応は未検証。",
+      "initialQuery": "時空の隙",
+      "initialCandidateIds": [],
+      "exactCandidateIds": []
+    },
+    {
+      "seasonId": "crqjtni9j3xqkh0v6cty8hjwp",
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "historyRows": 13,
+      "uniqueEpisodes": 13,
+      "observedEpisodeNames": [
+        "第13ワ",
+        "第12ワ",
+        "第11ワ",
+        "第10ワ",
+        "第9ワ",
+        "第8ワ",
+        "第7ワ",
+        "第6ワ",
+        "第5ワ",
+        "第4ワ",
+        "第3ワ",
+        "第2ワ",
+        "第1ワ"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 1454,
+      "anilistTitle": {
+        "native": "ケモノヅメ",
+        "romaji": "Kemonozume",
+        "english": null
+      },
+      "anilistUrl": "https://anilist.co/anime/1454",
+      "anilistEpisodes": 13,
+      "anilistFormat": "TV",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "ケモノヅメ",
+      "initialCandidateIds": [
+        1454
+      ],
+      "exactCandidateIds": [
+        1454
+      ]
+    },
+    {
+      "seasonId": "gt4sg5dmjv2b6h2rv4jp8a8qw",
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "historyRows": 8,
+      "uniqueEpisodes": 8,
+      "observedEpisodeNames": [
+        "#08",
+        "#07",
+        "#06",
+        "#05",
+        "#04",
+        "#03",
+        "#02",
+        "#01"
+      ],
+      "classification": "initial_configuration",
+      "anilistId": 170166,
+      "anilistTitle": {
+        "native": "时光代理人英都篇",
+        "romaji": "Shiguang Dailiren: Yingdu Pian",
+        "english": "Link Click: Bridon Arc"
+      },
+      "anilistUrl": "https://anilist.co/anime/170166",
+      "anilistEpisodes": 6,
+      "anilistFormat": "ONA",
+      "rule": "group_first_3",
+      "note": "作品候補は別名で一致するがDMM8話／AniList6話。DMM1～3話を原版1話としてまとめ、4～8話を原版2～6話へ対応させる案。初回確認が必要。",
+      "initialQuery": "時光代理人 -LINK CLICK-",
+      "initialCandidateIds": [
+        170166
+      ],
+      "exactCandidateIds": [
+        170166
+      ]
+    },
+    {
+      "seasonId": "arim2isjjsy39rf4uryyd7hbj",
+      "title": "娼年",
+      "season": "娼年",
+      "historyRows": 1,
+      "uniqueEpisodes": 1,
+      "observedEpisodeNames": [
+        null
+      ],
+      "classification": "excluded_live_action",
+      "anilistId": null,
+      "anilistTitle": null,
+      "anilistUrl": null,
+      "anilistEpisodes": null,
+      "anilistFormat": null,
+      "rule": "ignore",
+      "note": "実写映画。アニメの検索不一致を他作品への強制対応に使わず、対象外として保存する。",
+      "initialQuery": "娼年",
+      "initialCandidateIds": [],
+      "exactCandidateIds": []
+    },
+    {
+      "seasonId": "ucjw9bgmtmb3h5yt9yarvx22q",
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "historyRows": 11,
+      "uniqueEpisodes": 6,
+      "observedEpisodeNames": [
+        "第6話",
+        "第5話",
+        "第4話",
+        "第3話",
+        "第2話",
+        "第1話"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 227,
+      "anilistTitle": {
+        "native": "フリクリ",
+        "romaji": "FLCL",
+        "english": "FLCL"
+      },
+      "anilistUrl": "https://anilist.co/anime/227",
+      "anilistEpisodes": 6,
+      "anilistFormat": "OVA",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "フリクリ",
+      "initialCandidateIds": [
+        227,
+        146473,
+        21748,
+        146472,
+        21746
+      ],
+      "exactCandidateIds": [
+        227
+      ]
+    },
+    {
+      "seasonId": "qnn3hfbcnv9fgtapz12x204tz",
+      "title": "バブルガムクライシス",
+      "season": "シーズン1",
+      "historyRows": 1,
+      "uniqueEpisodes": 1,
+      "observedEpisodeNames": [
+        "PART.8"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 1347,
+      "anilistTitle": {
+        "native": "バブルガムクライシス",
+        "romaji": "Bubblegum Crisis",
+        "english": "Bubblegum Crisis"
+      },
+      "anilistUrl": "https://anilist.co/anime/1347",
+      "anilistEpisodes": 8,
+      "anilistFormat": "OVA",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "バブルガムクライシス",
+      "initialCandidateIds": [
+        1347,
+        568,
+        5043,
+        5036
+      ],
+      "exactCandidateIds": [
+        1347
+      ]
+    },
+    {
+      "seasonId": "ukne72w619g0tbcu92s1b7ekz",
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "historyRows": 15,
+      "uniqueEpisodes": 12,
+      "observedEpisodeNames": [
+        "EP.26",
+        "EP.25",
+        "EP.24",
+        "EP.23",
+        "EP.22",
+        "EP.21",
+        "EP.20",
+        "EP.19",
+        "EP.18",
+        "EP.17",
+        "EP.14",
+        "EP.16"
+      ],
+      "classification": "automatic_candidate",
+      "anilistId": 568,
+      "anilistTitle": {
+        "native": "バブルガムクライシス TOKYO2040",
+        "romaji": "Bubblegum Crisis TOKYO 2040",
+        "english": null
+      },
+      "anilistUrl": "https://anilist.co/anime/568",
+      "anilistEpisodes": 26,
+      "anilistFormat": "TV",
+      "rule": "normalized_exact_title",
+      "note": "今回の候補集合で正規化後の作品名／シーズン名が一意一致し、観測話数が範囲内。",
+      "initialQuery": "バブルガムクライシス TOKYO 2040",
+      "initialCandidateIds": [
+        568
+      ],
+      "exactCandidateIds": [
+        568
+      ]
+    }
+  ],
+  "rowMappings": [
+    {
+      "index": 1,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第5話",
+      "episodeTitle": "王冠の行方",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 2,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第4話",
+      "episodeTitle": "縁の四月",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 3,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第3話",
+      "episodeTitle": "正解の扉",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 4,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第2話",
+      "episodeTitle": "400分の3",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 5,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第3話",
+      "episodeTitle": "正解の扉",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 6,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第16話",
+      "episodeTitle": "勝利、そして休暇へ",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 16,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 7,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第15話",
+      "episodeTitle": "最終局面",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 15,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 8,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第14話",
+      "episodeTitle": "迫りくる苦悩の連続",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 14,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 9,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第13話",
+      "episodeTitle": "大戦の始まり",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 13,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 10,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第12話",
+      "episodeTitle": "陳俊、精神世界へ",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 12,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 11,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第11話",
+      "episodeTitle": "思惑の激突",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 11,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 12,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第10話",
+      "episodeTitle": "天使の登場",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 10,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 13,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第9話",
+      "episodeTitle": "観光と会談",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 9,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 14,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第8話",
+      "episodeTitle": "目覚めた能力",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 8,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 15,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第7話",
+      "episodeTitle": "堕落使徒との対峙",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 7,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 16,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第6話",
+      "episodeTitle": "前哨戦",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 17,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第5話",
+      "episodeTitle": "世界を救うということの意味",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 18,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第4話",
+      "episodeTitle": "愛の修羅場、からの世界救出",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 19,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第5話",
+      "episodeTitle": "世界を救うということの意味",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 20,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第4話",
+      "episodeTitle": "愛の修羅場、からの世界救出",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 21,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第3話",
+      "episodeTitle": "さよなら、私の平凡な生活",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 22,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第2話",
+      "episodeTitle": "皇帝とお姫様",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 23,
+      "title": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "season": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "episodeName": "第1話",
+      "episodeTitle": "モブ皇帝、誕生！",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 141865,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 24,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第3話",
+      "episodeTitle": "正解の扉",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 25,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第2話",
+      "episodeTitle": "400分の3",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 26,
+      "title": "神之塔 -Tower of God-",
+      "season": "神之塔 -Tower of God-",
+      "episodeName": "第1話",
+      "episodeTitle": "BALL",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 115230,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 27,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "episodeName": "#12",
+      "episodeTitle": "未来",
+      "classification": "initial_configuration",
+      "rule": "offset_minus_6",
+      "anilistId": 182877,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 28,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "episodeName": "#11",
+      "episodeTitle": "白紙",
+      "classification": "initial_configuration",
+      "rule": "offset_minus_6",
+      "anilistId": 182877,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 29,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "episodeName": "#10",
+      "episodeTitle": "予見",
+      "classification": "initial_configuration",
+      "rule": "offset_minus_6",
+      "anilistId": 182877,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 30,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "episodeName": "#09",
+      "episodeTitle": "魔女",
+      "classification": "initial_configuration",
+      "rule": "offset_minus_6",
+      "anilistId": 182877,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 31,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "episodeName": "#08",
+      "episodeTitle": "道標",
+      "classification": "initial_configuration",
+      "rule": "offset_minus_6",
+      "anilistId": 182877,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 32,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX(第7話～第12話)",
+      "episodeName": "#07",
+      "episodeTitle": "継承",
+      "classification": "initial_configuration",
+      "rule": "offset_minus_6",
+      "anilistId": 182877,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 33,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "episodeName": "#06",
+      "episodeTitle": "光明",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 180923,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 34,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "episodeName": "#05",
+      "episodeTitle": "抵抗",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 180923,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 35,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "episodeName": "#04",
+      "episodeTitle": "遭遇",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 180923,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 36,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "episodeName": "#03",
+      "episodeTitle": "洗脳",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 180923,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 37,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "episodeName": "#02",
+      "episodeTitle": "再会",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 180923,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 38,
+      "title": "監禁区域レベルX",
+      "season": "監禁区域レベルX",
+      "episodeName": "#01",
+      "episodeTitle": "監禁",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 180923,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 39,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#12",
+      "episodeTitle": "親愛なる科学者たち",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 12,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 40,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#11",
+      "episodeTitle": "不屈のエジソン",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 11,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 41,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#10",
+      "episodeTitle": "ヘルツの誇り",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 10,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 42,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#9",
+      "episodeTitle": "呼応するベル",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 9,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 43,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#8",
+      "episodeTitle": "ベルの決断",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 8,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 44,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#7",
+      "episodeTitle": "モールスの閃き",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 7,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 45,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#6",
+      "episodeTitle": "ファラデーの憂鬱",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 46,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#5",
+      "episodeTitle": "ファラデーの憂鬱",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 47,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#4",
+      "episodeTitle": "戦場のボルタ",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 48,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#3",
+      "episodeTitle": "反骨のフランクリン",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 49,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#2",
+      "episodeTitle": "悲しみのギルバート",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 50,
+      "title": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "season": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "episodeName": "#1",
+      "episodeTitle": "賢者なるギルバート",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 21824,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 51,
+      "title": "時空の隙",
+      "season": "時空の隙",
+      "episodeName": "第1話",
+      "episodeTitle": "時空への入り口",
+      "classification": "initial_configuration",
+      "rule": "alias",
+      "anilistId": 126367,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 52,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第13ワ",
+      "episodeTitle": "味は関係ない",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 13,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 53,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第12ワ",
+      "episodeTitle": "珈琲味のキビ団子",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 12,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 54,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第11ワ",
+      "episodeTitle": "その雨は苦かった",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 11,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 55,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第10ワ",
+      "episodeTitle": "人の不幸は密の味",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 10,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 56,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第9ワ",
+      "episodeTitle": "甘い夢",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 9,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 57,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第8ワ",
+      "episodeTitle": "監禁は鉄の味",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 8,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 58,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第7ワ",
+      "episodeTitle": "利江の甘い香り",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 7,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 59,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第6ワ",
+      "episodeTitle": "辛口バースディ",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 60,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第5ワ",
+      "episodeTitle": "女の隠し味",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 61,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第4ワ",
+      "episodeTitle": "過去の苦み",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 62,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第3ワ",
+      "episodeTitle": "しょっぱい新月の夜",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 63,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第2ワ",
+      "episodeTitle": "辛酸の決別",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 64,
+      "title": "ケモノヅメ",
+      "season": "ケモノヅメ",
+      "episodeName": "第1ワ",
+      "episodeTitle": "初めての味",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1454,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 65,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#08",
+      "episodeTitle": "迷宮",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 66,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#07",
+      "episodeTitle": "再会",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 67,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#06",
+      "episodeTitle": "そして誰もいなくなった",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 68,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#05",
+      "episodeTitle": "彼ら",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 69,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#04",
+      "episodeTitle": "序幕",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 70,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#03",
+      "episodeTitle": "そして再び時間は流れ始める 3",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 71,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#02",
+      "episodeTitle": "そして再び時間は流れ始める 2",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 72,
+      "title": "時光代理人 -LINK CLICK-",
+      "season": "時光代理人 -LINK CLICK- 英都篇",
+      "episodeName": "#01",
+      "episodeTitle": "そして再び時間は流れ始める 1",
+      "classification": "initial_configuration",
+      "rule": "group_first_3",
+      "anilistId": 170166,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 73,
+      "title": "娼年",
+      "season": "娼年",
+      "episodeName": null,
+      "episodeTitle": "娼年(R15版)",
+      "classification": "excluded_live_action",
+      "rule": "ignore",
+      "anilistId": null,
+      "anilistEpisode": null,
+      "withinEpisodeRange": null
+    },
+    {
+      "index": 74,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第6話",
+      "episodeTitle": "フリクラ　ソレカラ、コレカラ。",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 6,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 75,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第5話",
+      "episodeTitle": "ブラブレ　主人公、ヤブレカブレ!",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 76,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第4話",
+      "episodeTitle": "フリキリ　ナオタ、ツイニ立ツ?オトコダシ。",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 77,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第5話",
+      "episodeTitle": "ブラブレ　主人公、ヤブレカブレ!",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 78,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第4話",
+      "episodeTitle": "フリキリ　ナオタ、ツイニ立ツ?オトコダシ。",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 79,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第5話",
+      "episodeTitle": "ブラブレ　主人公、ヤブレカブレ!",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 5,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 80,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第4話",
+      "episodeTitle": "フリキリ　ナオタ、ツイニ立ツ?オトコダシ。",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 4,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 81,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第3話",
+      "episodeTitle": "マルラバ　ビショージョ危機イッパツ",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 82,
+      "title": "バブルガムクライシス",
+      "season": "シーズン1",
+      "episodeName": "PART.8",
+      "episodeTitle": "SCOOP CHASE",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 1347,
+      "anilistEpisode": 8,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 83,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第3話",
+      "episodeTitle": "マルラバ　ビショージョ危機イッパツ",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 3,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 84,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第2話",
+      "episodeTitle": "ファイスタ　クロキホノオノ神マチニオヨボシコト",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 2,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 85,
+      "title": "フリクリ",
+      "season": "フリクリ",
+      "episodeName": "第1話",
+      "episodeTitle": "フリクリ　カノジョハ宇宙(ソラ)カラフッテキタ!?",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 227,
+      "anilistEpisode": 1,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 86,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.26",
+      "episodeTitle": "Still Alive ＆ Well",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 26,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 87,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.25",
+      "episodeTitle": "Walking On The Moon",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 25,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 88,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.24",
+      "episodeTitle": "Light My Fire",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 24,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 89,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.23",
+      "episodeTitle": "Hydra",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 23,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 90,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.24",
+      "episodeTitle": "Light My Fire",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 24,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 91,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.23",
+      "episodeTitle": "Hydra",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 23,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 92,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.22",
+      "episodeTitle": "Physical Graffiti",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 22,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 93,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.21",
+      "episodeTitle": "Close To The Edge",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 21,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 94,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.20",
+      "episodeTitle": "One Of These Night",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 20,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 95,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.19",
+      "episodeTitle": "Are You Experienced?",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 19,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 96,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.18",
+      "episodeTitle": "We Built This City",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 18,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 97,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.17",
+      "episodeTitle": "Moving Waves",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 17,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 98,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.14",
+      "episodeTitle": "Shock Treatment",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 14,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 99,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.17",
+      "episodeTitle": "Moving Waves",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 17,
+      "withinEpisodeRange": true
+    },
+    {
+      "index": 100,
+      "title": "バブルガムクライシス TOKYO 2040",
+      "season": "バブルガムクライシス TOKYO 2040",
+      "episodeName": "EP.16",
+      "episodeTitle": "I Surrender",
+      "classification": "automatic_candidate",
+      "rule": "normalized_exact_title",
+      "anilistId": 568,
+      "anilistEpisode": 16,
+      "withinEpisodeRange": true
+    }
+  ],
+  "searchEvidence": [
+    {
+      "search": "神之塔 -Tower of God-",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 115230,
+          "url": "https://anilist.co/anime/115230",
+          "title": {
+            "native": "神之塔 -Tower of God-",
+            "romaji": "Kami no Tou: Tower of God",
+            "english": "Tower of God"
+          },
+          "synonyms": [
+            "タワーオブ・ゴッド",
+            "신의 탑",
+            "Sinui Tap",
+            "Kami no Tou",
+            "TOG",
+            "Башня Бога"
+          ],
+          "episodes": 13,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2020,
+          "duration": 25
+        },
+        {
+          "id": 153406,
+          "url": "https://anilist.co/anime/153406",
+          "title": {
+            "native": "神之塔 -Tower of God- 第2期",
+            "romaji": "Kami no Tou: Tower of God 2nd Season",
+            "english": "Tower of God Season 2"
+          },
+          "synonyms": [
+            "タワーオブ・ゴッド 2",
+            "Sinui Tap 2",
+            "TOG 2",
+            "신의 탑 2",
+            "Tower of God Season 2: Return of the Prince",
+            "神之塔 -Tower of God- 王子の帰還",
+            "Kami no Tou: Tower of God - Ouji no Kikan",
+            "神之塔 -Tower of God- 工房戦",
+            "Kami no Tou: Tower of God - Koubou-sen",
+            "Tower of God Season 2: Workshop Battle"
+          ],
+          "episodes": 26,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2024,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "search": "モブ皇帝～平凡をむさぼる僕が多元宇宙の支配者に選ばれたので、世界を救ってみた～",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": []
+    },
+    {
+      "search": "監禁区域レベルX",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 180923,
+          "url": "https://anilist.co/anime/180923",
+          "title": {
+            "native": "監禁区域レベルX",
+            "romaji": "Kankin Kuiki Level X",
+            "english": "Lockdown Zone: Level X"
+          },
+          "synonyms": [
+            "Lockdown Zone: Level X"
+          ],
+          "episodes": 6,
+          "format": "TV_SHORT",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2024,
+          "duration": 13
+        },
+        {
+          "id": 182877,
+          "url": "https://anilist.co/anime/182877",
+          "title": {
+            "native": "監禁区域レベルX 続編",
+            "romaji": "Kankin Kuiki Level X 2nd Season",
+            "english": "Lockdown Zone: Level X Season 2"
+          },
+          "synonyms": [
+            "Lockdown Zone: Level X Sequel"
+          ],
+          "episodes": 6,
+          "format": "TV_SHORT",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2025,
+          "duration": 13
+        }
+      ]
+    },
+    {
+      "search": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 21824,
+          "url": "https://anilist.co/anime/21824",
+          "title": {
+            "native": "タイムトラベル少女～マリ・ワカと8人の科学者たち～",
+            "romaji": "Time Travel Shoujo: Mari Waka to 8-nin no Kagakusha-tachi",
+            "english": "Time Travel Girl"
+          },
+          "synonyms": [
+            "Mariwaka"
+          ],
+          "episodes": 12,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2016,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "search": "時空の隙",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": []
+    },
+    {
+      "search": "ケモノヅメ",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 1454,
+          "url": "https://anilist.co/anime/1454",
+          "title": {
+            "native": "ケモノヅメ",
+            "romaji": "Kemonozume",
+            "english": null
+          },
+          "synonyms": [
+            "The Beast Claw"
+          ],
+          "episodes": 13,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2006,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "search": "時光代理人 -LINK CLICK-",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 170166,
+          "url": "https://anilist.co/anime/170166",
+          "title": {
+            "native": "时光代理人英都篇",
+            "romaji": "Shiguang Dailiren: Yingdu Pian",
+            "english": "Link Click: Bridon Arc"
+          },
+          "synonyms": [
+            "Time Agent",
+            "ข้ามเวลาพิชิตภารกิจ ภาคเมืองไบรดอน",
+            "時光代理人-LINK CLICK- 英都篇"
+          ],
+          "episodes": 6,
+          "format": "ONA",
+          "countryOfOrigin": "CN",
+          "seasonYear": 2025,
+          "duration": 23
+        }
+      ]
+    },
+    {
+      "search": "娼年",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": []
+    },
+    {
+      "search": "フリクリ",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 227,
+          "url": "https://anilist.co/anime/227",
+          "title": {
+            "native": "フリクリ",
+            "romaji": "FLCL",
+            "english": "FLCL"
+          },
+          "synonyms": [
+            "Fooly Cooly",
+            "Furi Kuri"
+          ],
+          "episodes": 6,
+          "format": "OVA",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2000,
+          "duration": 25
+        },
+        {
+          "id": 146473,
+          "url": "https://anilist.co/anime/146473",
+          "title": {
+            "native": "フリクリ シューゲイザー",
+            "romaji": "FLCL: Shoegaze",
+            "english": "FLCL: Shoegaze"
+          },
+          "synonyms": [
+            "FLCL 5",
+            "Fooly Cooly Shoegaze"
+          ],
+          "episodes": 3,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2023,
+          "duration": 23
+        },
+        {
+          "id": 21748,
+          "url": "https://anilist.co/anime/21748",
+          "title": {
+            "native": "フリクリ オルタナ",
+            "romaji": "FLCL Alternative",
+            "english": "FLCL Alternative"
+          },
+          "synonyms": [
+            "FLCL 3",
+            "Furi Kuri Alternative",
+            "Fooly Cooly Alternative"
+          ],
+          "episodes": 6,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2018,
+          "duration": 25
+        },
+        {
+          "id": 146472,
+          "url": "https://anilist.co/anime/146472",
+          "title": {
+            "native": "フリクリ グランジ",
+            "romaji": "FLCL: Grunge",
+            "english": "FLCL: Grunge"
+          },
+          "synonyms": [
+            "FLCL 4",
+            "Fooly Cooly Grunge",
+            "Furi Kuri Grunge"
+          ],
+          "episodes": 3,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2023,
+          "duration": 24
+        },
+        {
+          "id": 21746,
+          "url": "https://anilist.co/anime/21746",
+          "title": {
+            "native": "フリクリ プログレ",
+            "romaji": "FLCL Progressive",
+            "english": "FLCL Progressive"
+          },
+          "synonyms": [
+            "FLCL 2",
+            "Furi Kuri Progressive",
+            "Fooly Cooly Progressive"
+          ],
+          "episodes": 6,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 2018,
+          "duration": 23
+        }
+      ]
+    },
+    {
+      "search": "バブルガムクライシス",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 1347,
+          "url": "https://anilist.co/anime/1347",
+          "title": {
+            "native": "バブルガムクライシス",
+            "romaji": "Bubblegum Crisis",
+            "english": "Bubblegum Crisis"
+          },
+          "synonyms": [
+            "Bubblegum Crisis 2032",
+            "Bubblegum Crisis 2033"
+          ],
+          "episodes": 8,
+          "format": "OVA",
+          "countryOfOrigin": "JP",
+          "seasonYear": 1987,
+          "duration": 41
+        },
+        {
+          "id": 568,
+          "url": "https://anilist.co/anime/568",
+          "title": {
+            "native": "バブルガムクライシス TOKYO2040",
+            "romaji": "Bubblegum Crisis TOKYO 2040",
+            "english": null
+          },
+          "synonyms": [
+            "Bubblegum Crisis 2040"
+          ],
+          "episodes": 26,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 1998,
+          "duration": 24
+        },
+        {
+          "id": 5043,
+          "url": "https://anilist.co/anime/5043",
+          "title": {
+            "native": "バブルガムクライシス Hurricane Live! 2032",
+            "romaji": "Hurricane Live! 2032",
+            "english": null
+          },
+          "synonyms": [
+            "Bubblegum Crisis: Hurricane Live! (1988 version)"
+          ],
+          "episodes": 6,
+          "format": "SPECIAL",
+          "countryOfOrigin": "JP",
+          "seasonYear": 1988,
+          "duration": 4
+        },
+        {
+          "id": 5036,
+          "url": "https://anilist.co/anime/5036",
+          "title": {
+            "native": "バブルガムクライシス Hurricane Live! 2033",
+            "romaji": "Hurricane Live! 2033",
+            "english": null
+          },
+          "synonyms": [
+            "Bubblegum Crisis: Hurricane Live!"
+          ],
+          "episodes": 7,
+          "format": "SPECIAL",
+          "countryOfOrigin": "JP",
+          "seasonYear": 1990,
+          "duration": 4
+        }
+      ]
+    },
+    {
+      "search": "バブルガムクライシス TOKYO 2040",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 568,
+          "url": "https://anilist.co/anime/568",
+          "title": {
+            "native": "バブルガムクライシス TOKYO2040",
+            "romaji": "Bubblegum Crisis TOKYO 2040",
+            "english": null
+          },
+          "synonyms": [
+            "Bubblegum Crisis 2040"
+          ],
+          "episodes": 26,
+          "format": "TV",
+          "countryOfOrigin": "JP",
+          "seasonYear": 1998,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "search": "希灵纪元",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 141865,
+          "url": "https://anilist.co/anime/141865",
+          "title": {
+            "native": "希灵纪元",
+            "romaji": "Xiling Jiyuan",
+            "english": "Xyrin Empire"
+          },
+          "synonyms": [
+            "希灵帝国",
+            "Xiling Diguo",
+            "Xiling Jiyuan"
+          ],
+          "episodes": 16,
+          "format": "ONA",
+          "countryOfOrigin": "CN",
+          "seasonYear": 2023,
+          "duration": 18
+        }
+      ]
+    },
+    {
+      "search": "時空之隙",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": []
+    },
+    {
+      "search": "时空之隙",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 126367,
+          "url": "https://anilist.co/anime/126367",
+          "title": {
+            "native": "时空之隙",
+            "romaji": "Shikong Zhi Xi",
+            "english": "Rift"
+          },
+          "synonyms": [
+            "Space Time Rift"
+          ],
+          "episodes": 13,
+          "format": "ONA",
+          "countryOfOrigin": "CN",
+          "seasonYear": 2022,
+          "duration": 18
+        }
+      ]
+    },
+    {
+      "search": "時光代理人 -LINK CLICK- 英都篇",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": [
+        {
+          "id": 170166,
+          "url": "https://anilist.co/anime/170166",
+          "title": {
+            "native": "时光代理人英都篇",
+            "romaji": "Shiguang Dailiren: Yingdu Pian",
+            "english": "Link Click: Bridon Arc"
+          },
+          "synonyms": [
+            "Time Agent",
+            "ข้ามเวลาพิชิตภารกิจ ภาคเมืองไบรดอน",
+            "時光代理人-LINK CLICK- 英都篇"
+          ],
+          "episodes": 6,
+          "format": "ONA",
+          "countryOfOrigin": "CN",
+          "seasonYear": 2025,
+          "duration": 23
+        }
+      ]
+    },
+    {
+      "search": "監禁区域レベルX(第7話～第12話)",
+      "status": 200,
+      "hasNextPage": false,
+      "candidates": []
+    }
+  ]
+}
