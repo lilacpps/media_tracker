@@ -1,0 +1,16 @@
+{
+  "name": "media-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "26.13.x" },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "check:privacy": "node scripts/check-private-files.mjs",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "start": "node dist/src/cli.js",
+    "dev": "node --experimental-strip-types src/cli.ts"
+  },
+  "devDependencies": { "@types/node": "^26.0.0", "typescript": "~5.9.3" }
+}

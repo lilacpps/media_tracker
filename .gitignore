@@ -1,2 +1,14 @@
 # Local OAuth credentials and other machine-specific secrets.
 .local/
+node_modules/
+dist/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+exports/
+coverage/
+*.har
