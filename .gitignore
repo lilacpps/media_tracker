@@ -4,6 +4,8 @@ node_modules/
 dist/
 .env
 .env.*
+# Perfect Viewer backup contains private reading history.
+/perfectviewer.db
 *.sqlite
 *.sqlite-*
 *.db
