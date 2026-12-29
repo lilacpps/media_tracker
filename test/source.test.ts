@@ -12,8 +12,8 @@ test('explicit completion including point zero and missing parts', () => {
   for (const p of [[], null, undefined, [{}], [{ resume: { isCompleted: true } }, {}]]) assert.equal(completion(p), 'unknown');
 });
 test('episode labels and strict cursor JST date', () => {
-  for (const s of ['第１２話', '#12', 'EP.12', 'PART.12', '第12ワ']) assert.equal(episodeNumber(s), 12);
-  for (const s of ['第0話', '特別編', '前編', '第1～3話', '12', '第2話 予告']) assert.equal(episodeNumber(s), null);
+  for (const s of ['第１２話', '#12', 'EP.12', 'PART.12', '第12ワ', '12', '第十二話']) assert.equal(episodeNumber(s), 12);
+  for (const s of ['第0話', '特別編', '前編', '第1～3話', '第2話 予告']) assert.equal(episodeNumber(s), null);
   const cursor = Buffer.from(String(BigInt(Date.UTC(2025, 0, 1, 15)) * 1000n)).toString('base64');
   assert.equal(cursorDate(cursor).date, '2025-01-02');
   for (const s of ['invalid', Buffer.from('20250101').toString('base64')]) assert.throws(() => cursorDate(s));
@@ -34,6 +34,22 @@ test('page whitelist, 14/1 rows, auth/schema/GraphQL and empty end', () => {
   assert.equal(parsePage(make(0), 1).hasNext, false);
   assert.ok(!JSON.stringify(parsePage(make(1), 1)).includes('discard'));
   for (const value of [{ errors: [{}] }, { data: { viewer: null } }, { data: null }]) assert.throws(() => parsePage(value, 1));
+});
+
+test('an actual terminal row with an empty cursor is kept without inventing its date',async()=>{
+  const node={id:'terminal',seasonId:'s',contentId:'c',content:{episodeNumberName:'第1話',playInfo:{parts:[{resume:{isCompleted:true}}]}}};
+  const body={data:{viewer:{videoPlayHistories:{edges:[{node}],pageInfo:{hasNextPage:false,endCursor:''}}}}};
+  const page=parsePage(body,1);assert.equal(page.rows.length,1);assert.equal(page.rows[0]!.date,null);assert.equal(page.rows[0]!.completion,'complete');
+  const db=new Store(':memory:');try{const result=await fetchHistory(db,'test',{page:async()=>page,close:async()=>{}},{full:true,intervalMs:0});assert.equal(result.status,'end');assert.equal(result.partial,false);assert.equal(db.episodes('test').length,1);}finally{db.close();}
+  body.data.viewer.videoPlayHistories.pageInfo.hasNextPage=true;assert.throws(()=>parsePage(body,1));
+  body.data.viewer.videoPlayHistories.pageInfo.hasNextPage=false;body.data.viewer.videoPlayHistories.pageInfo.endCursor='invalid';assert.throws(()=>parsePage(body,1));
+});
+
+test('fast first-episode replay accepts the terminal row without a cursor or fabricated date',async()=>{
+  const rows=Array.from({length:14},(_,i)=>row('r'+i,i+1));let calls=0;const db=new Store(':memory:');
+  try{const result=await fetchHistory(db,'test',{page:async(_after,first)=>first===14?{rows,hasNext:false,cursor:''}:{rows:[rows[calls++]!],hasNext:calls<14,cursor:calls<14?'cursor'+calls:''},close:async()=>{}},{full:true,fast:true,intervalMs:0,dateEpisodes:[{seasonId:'synthetic-season',episode:14}]});
+    assert.equal(result.status,'end');assert.equal(calls,14);assert.equal(db.episodes('test').length,14);assert.equal(db.episodes('test')[13]!.date,null);
+  }finally{db.close();}
 });
 test('fetch limits are partial; partial evidence durable and never baseline', async () => {
   const db = new Store(':memory:'); let closed = false;
@@ -77,4 +93,29 @@ test('episode aggregation keeps confirmed completion through duplicates, false f
   const db=new Store(':memory:');db.saveRows('test','first',[{...row('a'),completion:'incomplete'}]);assert.equal(db.episodes('test')[0]?.everCompleted,false);
   db.saveRows('test','second',[row('b')]);assert.equal(db.episodes('test').length,1);assert.equal(db.episodes('test')[0]?.everCompleted,true);
   db.saveRows('test','third',[{...row('c'),completion:'unknown'}]);assert.equal(db.episodes('test')[0]?.everCompleted,true);db.close();
+});
+
+test('fast fetch gets mapped first-episode dates from verified singleton reads, including a grouped prefix',async()=>{
+  const db=new Store(':memory:');
+  const all=Array.from({length:14},(_,i)=>({...row(`fast-${i}`,i+1),date:null}));
+  const calls:{after:string|null;first:number}[]=[];
+  const result=await fetchHistory(db,'test',{
+    page:async(after,first)=>{
+      calls.push({after,first});
+      if(first===14)return {rows:structuredClone(all),cursor:'cursor-14',hasNext:false};
+      const index=after===null?0:Number(after.split('-')[1]);
+      return {rows:[{...all[index]!,date:`2025-01-${String(index+1).padStart(2,'0')}`}],cursor:`cursor-${index+1}`,hasNext:index<13};
+    },close:async()=>{},
+  },{fast:true,full:true,intervalMs:0,dateEpisodes:[{seasonId:'synthetic-season',episode:1},{seasonId:'synthetic-season',episode:3}]});
+  assert.equal(result.status,'end');assert.equal(result.count,14);assert.equal(calls.length,4);
+  assert.equal(db.episodes('test').find(e=>e.episode===3)?.firstCompletedDate,'2025-01-03');
+  assert.equal(db.episodes('test').find(e=>e.episode===4)?.date,null);db.close();
+});
+
+test('fast date lookup refuses shifted history instead of attributing a different row date',async()=>{
+  const db=new Store(':memory:');
+  const result=await fetchHistory(db,'test',{
+    page:async(_after,first)=>({rows:[row(first===14?'expected':'shifted')],cursor:'cursor',hasNext:false}),close:async()=>{},
+  },{fast:true,intervalMs:0,dateEpisodes:[{seasonId:'synthetic-season',episode:1}]});
+  assert.equal(result.error,'DMM_HISTORY_CHANGED_DURING_DATES');assert.deepEqual(db.baseline('test'),[]);db.close();
 });

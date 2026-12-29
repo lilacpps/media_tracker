@@ -3,6 +3,9 @@ import { closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, w
 import { dirname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { SafeError, type Episode, type HistoryRow, type Mapping, type Plan, type SyncState } from '../core/model.js';
+import { earliestDate, episodeCompletionDate } from '../core/dates.js';
+import { episodeNumber } from '../core/normalize.js';
+import type { DmmSeasonDetail } from '../sources/dmm_tv/details.js';
 
 // All payloads below are allowlisted domain objects, never raw transport responses.
 export class Store {
@@ -46,18 +49,39 @@ export class Store {
   saveRows(scope: string, run: string, rows: HistoryRow[]): void {
     this.transaction(() => {
       for (const r of rows) {
+        const previousRow = this.db.prepare('SELECT payload FROM source_history WHERE scope=? AND id=?').get(scope, r.id);
+        const previous = previousRow ? JSON.parse(previousRow.payload as string) as HistoryRow : null;
         this.db.prepare('INSERT OR REPLACE INTO source_history VALUES (?,?,?)').run(scope, r.id, JSON.stringify(r));
         const found = this.db.prepare('SELECT payload FROM source_episode WHERE scope=? AND season=? AND content=?').get(scope, r.seasonId, r.contentId);
         const old = found ? JSON.parse(found.payload as string) as Episode : null;
         const everCompleted = !!old?.everCompleted || r.completion === 'complete';
         const generation = !old?.everCompleted && everCompleted ? this.revision + 1 : old?.generation ?? 0;
-        const ep: Episode = { ...r, everCompleted, generation, lastRun: run };
+        const firstCompletedDate = earliestDate(old ? episodeCompletionDate(old) : null,
+          previous?.completion === 'complete' ? previous.date : null, r.completion === 'complete' ? r.date : null);
+        const ep: Episode = { ...r, everCompleted, generation, lastRun: run, firstCompletedDate };
         this.db.prepare('INSERT OR REPLACE INTO source_episode VALUES (?,?,?,?)').run(scope, r.seasonId, r.contentId, JSON.stringify(ep));
       }
       this.bump();
     });
   }
-  episodes(scope: string): Episode[] { return this.db.prepare('SELECT payload FROM source_episode WHERE scope=?').all(scope).map(r => JSON.parse(r.payload as string)); }
+  episodes(scope: string): Episode[] {
+    // Older DBs already contain per-history dates. Recover those without a schema
+    // change, and keep them even when the aggregate row is an undated fast read.
+    const dates = new Map<string, string>();
+    const key = (season: string, content: string) => JSON.stringify([season, content]);
+    for (const row of this.db.prepare('SELECT payload FROM source_history WHERE scope=?').all(scope)) {
+      const history = JSON.parse(row.payload as string) as HistoryRow;
+      if (history.completion !== 'complete') continue;
+      const id = key(history.seasonId, history.contentId), first = earliestDate(dates.get(id), history.date);
+      if (first) dates.set(id, first);
+    }
+    return this.db.prepare('SELECT payload FROM source_episode WHERE scope=?').all(scope).map(row => {
+      const episode = JSON.parse(row.payload as string) as Episode;
+      const detail = this.get<DmmSeasonDetail | null>(`dmmDetail:${episode.seasonId}`, null)?.episodes.find(e => e.contentId === episode.contentId);
+      return { ...episode, episode: detail?.number ?? episode.episode ?? episodeNumber(episode.label), preview: detail?.preview ?? false,
+        firstCompletedDate: earliestDate(episodeCompletionDate(episode), dates.get(key(episode.seasonId, episode.contentId))) };
+    });
+  }
   mappings(scope: string): Mapping[] { return this.db.prepare('SELECT payload FROM mapping WHERE scope=?').all(scope).map(r => JSON.parse(r.payload as string)); }
   putMapping(m: Mapping, initial = false): boolean {
     const old = this.db.prepare('SELECT payload FROM mapping WHERE scope=? AND season=?').get(m.scope, m.seasonId);

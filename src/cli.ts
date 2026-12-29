@@ -20,6 +20,7 @@ function help(): void {
   npm start -- apply --plan ID --select 123,456 --confirm "APPLY ID" [--allow-partial]
   npm start -- retry                  成否不明を読み戻して再プレビュー（書き込みなし）
   npm start -- list | mappings | status | cancel | export | stop
+  npm start -- resolve                作品名をAniList公開検索へ送り、自動名寄せ
   npm start -- search --query "作品名" [--season ID] [--force]
   npm start -- manual --file .local/manual.json
   npm start -- mapping --file .local/mapping.json
@@ -46,11 +47,12 @@ async function main(): Promise<void> {
   if (command === 'apply') body = { planId: option('--plan'), selected: (option('--select') ?? '').split(',').filter(Boolean).map(Number), confirm: option('--confirm'), allowPartial: flag('--allow-partial') };
   if (command === 'search') body = { query: option('--query'), seasonId: option('--season'), force: flag('--force') };
   if (command === 'resume') body = { mediaId: Number(option('--media')), confirm: flag('--confirm-resume') };
+  if (command === 'resolve') body = { confirm: true };
   if (['manual','mapping'].includes(command)) {
     const file = option('--file'); if (!file) throw new SafeError('JSON_FILE_REQUIRED');
     body = JSON.parse(readFileSync(resolve(root, file), 'utf8'));
   }
-  if (!['auth','fetch','plan','apply','retry','list','mappings','mapping','manual','search','resume','export','status','cancel','shutdown'].includes(action)) throw new SafeError('UNKNOWN_COMMAND');
+  if (!['auth','fetch','plan','apply','retry','list','mappings','mapping','manual','search','resume','resolve','export','status','cancel','shutdown'].includes(action)) throw new SafeError('UNKNOWN_COMMAND');
   let response: Response;
   try { response = await fetch(`${origin}/api/${action}`, { method: command === 'status' ? 'GET' : 'POST', headers: { 'Content-Type': 'application/json', 'x-media-tracker-session': session.csrf, 'x-csrf-token': session.csrf }, ...(command !== 'status' ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(3700000) }); }
   catch { throw new SafeError('LOCAL_SERVICE_UNAVAILABLE'); }

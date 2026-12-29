@@ -16,7 +16,10 @@ export function parsePage(body: any, first: 1 | 14): Page {
   const cursor = connection.pageInfo.endCursor;
   if (cursor !== null && typeof cursor !== 'string') throw new SafeError('DMM_INVALID_CURSOR');
   if (connection.edges.length > first) throw new SafeError('DMM_PAGE_SIZE_CHANGED');
-  const stamp = first === 1 && connection.edges.length ? cursorDate(cursor) : null;
+  // DMM returns an empty endCursor at the real end, including on a final row.
+  // Keep that row without inventing a timestamp; only a real cursor is dated.
+  const terminalWithoutDate = !connection.pageInfo.hasNextPage && (cursor === '' || cursor === null);
+  const stamp = first === 1 && connection.edges.length && !terminalWithoutDate ? cursorDate(cursor) : null;
   const rows = connection.edges.map((edge: any): HistoryRow => {
     const n = edge?.node;
     if (!n || ![n.id, n.seasonId, n.contentId].every(x => typeof x === 'string' && x.length > 0)) throw new SafeError('DMM_INVALID_ROW');
@@ -125,20 +128,27 @@ export async function connectDmm(config: Config, signal?: AbortSignal, root = pr
   }
 }
 
-export interface FetchOptions { full?: boolean; limit?: number; maxMs?: number; fast?: boolean; signal?: AbortSignal; intervalMs?: number; onProgress?: (value: unknown) => void }
+export interface FetchOptions {
+  full?: boolean; limit?: number; maxMs?: number; fast?: boolean; signal?: AbortSignal; intervalMs?: number;
+  dateEpisodes?: { seasonId: string; episode: number }[]; dateLabels?: { seasonId: string; label: string }[]; onProgress?: (value: {id:string;count:number;elapsedMs:number}) => void;
+}
 export async function fetchHistory(store: Store, scope: string, source: HistorySource, options: FetchOptions = {}): Promise<any> {
   const id = randomUUID(), start = Date.now();
   const baseline = store.baseline(scope), boundary = new DeltaBoundary(baseline);
   const rows: HistoryRow[] = [], seen = new Set<string>(), cursors = new Set<string>();
   let after: string | null = null, status = 'running', error: string | null = null, retryAfterMs = 0;
   const limit = options.limit ?? 100, maxMs = options.maxMs ?? 300000;
+  const dateTargets = new Set((options.dateEpisodes ?? []).map(e => JSON.stringify([e.seasonId, e.episode])));
+  const dateLabelTargets = new Set((options.dateLabels ?? []).map(e => JSON.stringify([e.seasonId, e.label])));
+  const dateGranularity = options.fast ? dateTargets.size || dateLabelTargets.size ? 'mapped-first-episode' : 'unknown/page' : 'row-cursor';
   if (!Number.isInteger(limit) || limit < 1 || limit > 10000 || !Number.isFinite(maxMs) || maxMs < 1 || maxMs > 3600000) { await source.close(); throw new SafeError('INVALID_FETCH_LIMIT'); }
   store.saveRun(scope, id, status, { count: 0 });
   try {
     while (true) {
       if (options.signal?.aborted) { status = 'cancelled'; break; }
       if (rows.length >= limit || Date.now() - start >= maxMs) { status = 'limited'; break; }
-      const page = await source.page(after, options.fast && limit - rows.length >= 14 ? 14 : 1);
+      const first = options.fast && limit - rows.length >= 14 ? 14 : 1;
+      const page = await source.page(after, first);
       if (page.cursor && cursors.has(page.cursor)) throw new SafeError('DMM_CURSOR_STALLED');
       if (page.cursor) cursors.add(page.cursor);
       let matched = false;
@@ -147,9 +157,27 @@ export async function fetchHistory(store: Store, scope: string, source: HistoryS
         seen.add(row.id); rows.push(row);
         if (!options.full && boundary.accept(row)) { matched = true; break; }
       }
-      store.saveRows(scope, id, page.rows.slice(0, page.rows.findIndex(r => r.id === rows.at(-1)?.id) + 1));
+      const pageRows = page.rows.slice(0, page.rows.findIndex(r => r.id === rows.at(-1)?.id) + 1);
+      // Replay only the required prefix with first:1. A 14-row page cursor is
+      // never assigned to every row; dates come from verified singleton reads.
+      const lastDateIndex = first === 14 ? pageRows.findLastIndex(row => row.completion === 'complete' &&
+        (dateTargets.has(JSON.stringify([row.seasonId, row.episode])) || dateLabelTargets.has(JSON.stringify([row.seasonId, row.label])))) : -1;
+      let dateAfter = after;
+      for (let index = 0; index <= lastDateIndex; index++) {
+        if (options.signal?.aborted || Date.now() - start >= maxMs) { status = options.signal?.aborted ? 'cancelled' : 'limited'; break; }
+        await delay(options.intervalMs ?? 750, undefined, { signal: options.signal });
+        const exact = await source.page(dateAfter, 1), row = exact.rows[0], expected = pageRows[index]!;
+        const terminalWithoutDate = !exact.hasNext && !exact.cursor && index===pageRows.length-1;
+        if (exact.rows.length !== 1 || !row || row.id !== expected.id || row.seasonId !== expected.seasonId || row.contentId !== expected.contentId || row.completion !== expected.completion || !exact.cursor && !terminalWithoutDate) {
+          throw new SafeError('DMM_HISTORY_CHANGED_DURING_DATES');
+        }
+        Object.assign(expected, row);
+        dateAfter = exact.cursor;
+      }
+      store.saveRows(scope, id, pageRows);
       options.onProgress?.({ id, count: rows.length, elapsedMs: Date.now() - start });
-      store.saveRun(scope, id, 'running', { count: rows.length, dateGranularity: options.fast ? 'unknown/page' : 'row-cursor' });
+      store.saveRun(scope, id, 'running', { count: rows.length, dateGranularity });
+      if (status === 'limited' || status === 'cancelled') break;
       if (matched) { status = 'matched'; break; }
       if (!page.hasNext) { status = 'end'; break; }
       after = page.cursor;
@@ -164,7 +192,7 @@ export async function fetchHistory(store: Store, scope: string, source: HistoryS
       store.set(`baseline:${scope}`, merged);
     }
     if (retryAfterMs) store.set(`dmmRetryAt:${scope}`, Date.now() + retryAfterMs);
-    store.saveRun(scope, id, status, { count: rows.length, error, retryAfterMs, elapsedMs: Date.now() - start, dateGranularity: options.fast ? 'unknown/page' : 'row-cursor', partial: !['end', 'matched'].includes(status) });
+    store.saveRun(scope, id, status, { count: rows.length, error, retryAfterMs, elapsedMs: Date.now() - start, dateGranularity, partial: !['end', 'matched'].includes(status) });
   }
   return store.latestRun(scope);
 }

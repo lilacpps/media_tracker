@@ -19,15 +19,19 @@ try {
   const checks = await cdp.send('Runtime.evaluate', { expression: `JSON.stringify((()=>{
     const tabs=[...document.querySelectorAll('[data-tab]')];
     const visibility=tabs.map(b=>{b.click();return !document.getElementById(b.dataset.tab).hidden;});
-    document.querySelector('[data-tab="sync"]').click();
+    document.querySelector('[data-tab="history"]').click();
     return {title:document.title,tabCount:tabs.length,allTabsVisibleOnSelection:visibility.every(Boolean),
+      tabLabels:tabs.map(b=>b.textContent),
+      fetchTab:document.querySelector('#fetch').closest('main>section').id,
+      registrationTab:document.querySelector('#plan').closest('main>section').id,
+      manualTab:document.querySelector('#manual-form').closest('main>section').id,
       manualForm:!!document.querySelector('#manual-form'),mappingForm:!!document.querySelector('#mapping-form'),
       passwordInputs:document.querySelectorAll('input[type=password]').length,
       noTokenInDocument:!document.documentElement.textContent.includes('access_token')};
   })())`, returnByValue: true });
   console.log(checks.result.value);
   // Exercise GUI list rendering from the real, read-only service; print counts only.
-  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-tab="manual"]').click();document.querySelector('#load-list').click();` });
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-tab="registration"]').click();document.querySelector('#registered-list').open=true;document.querySelector('#load-list').click();` });
   let count = 0;
   for (let i = 0; i < 80; i++) {
     const r = await cdp.send('Runtime.evaluate', { expression: `document.querySelectorAll('#list .card').length`, returnByValue: true });

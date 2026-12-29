@@ -20,6 +20,53 @@ test('progress uses the remote prefix and continuous evidence only', () => {
   assert.deepEqual(automaticPlan(m,fakeEntry(10),new Set([1,2,3]),1,null,options).patch,{});
   assert.deepEqual(automaticPlan(m,null,new Set([2,3]),1,null,options).patch,{});
 });
+
+test('all episode histories complete a finished series even when the first, middle or final episode is incomplete',()=>{
+  for(const stopped of [1,6,12]){
+    const media=fakeMedia(),rows=Array.from({length:12},(_,i)=>ep(i+1,i+1!==stopped));
+    const evidence=mappedEvidence(rows,config,media);
+    const plan=automaticPlan(media,null,evidence.completed,evidence.generation,null,{...options,observedEpisodes:evidence.observed});
+    assert.equal(plan.historyComplete,true);assert.deepEqual(plan.patch,{progress:12,status:'COMPLETED',private:true});
+    assert.equal(evidence.completed.size,11);assert.equal(rows[stopped-1]!.completion,'incomplete');
+  }
+  const observed=new Set(Array.from({length:12},(_,i)=>i+1));
+  assert.equal(automaticPlan(fakeMedia(),null,new Set(),0,null,{...options,observedEpisodes:observed}).patch.status,'COMPLETED');
+});
+
+test('missing episodes, duplicates, airing series and unknown totals do not qualify as full history',()=>{
+  const rows=[...Array.from({length:12},(_,i)=>i+1).filter(n=>n!==6).map(n=>ep(n)),ep(5)];
+  const evidence=mappedEvidence(rows,config,fakeMedia());
+  const plan=automaticPlan(fakeMedia(),null,evidence.completed,evidence.generation,null,{...options,observedEpisodes:evidence.observed});
+  assert.equal(plan.patch.progress,5);assert.equal(plan.patch.status,'CURRENT');assert.notEqual(plan.historyComplete,true);
+  for(const media of [fakeMedia(123,{status:'RELEASING'}),fakeMedia(123,{episodes:null})]){
+    const item=automaticPlan(media,null,new Set([1,2]),1,null,{...options,observedEpisodes:new Set(Array.from({length:12},(_,i)=>i+1))});
+    assert.notEqual(item.patch.status,'COMPLETED');assert.notEqual(item.historyComplete,true);
+  }
+});
+
+test('full-history rules respect offsets, grouped parts, segments and full-movie bundles',()=>{
+  const cases:[Mapping,Episode[],ReturnType<typeof fakeMedia>][]=[
+    [{...config,rule:{kind:'offset',min:7,max:12,offset:-6}},Array.from({length:6},(_,i)=>ep(i+7,false)),fakeMedia(123,{episodes:6})],
+    [{...config,rule:{kind:'explicit',groups:{1:[1,2,3],2:[4]}}},[1,2,3,4].map(n=>ep(n,false)),fakeMedia(123,{episodes:2})],
+    [{...config,rule:{kind:'segment',min:4,max:6,offset:-3,sourceTotal:6}},[1,2,3,4,5,6].map(n=>ep(n,false)),fakeMedia(123,{episodes:3})],
+    [{...config,rule:{kind:'bundle',total:3}},[ep(1,false)],fakeMedia(123,{episodes:3,format:'MOVIE'})]
+  ];
+  for(const [mapping,rows,media] of cases){const e=mappedEvidence(rows,mapping,media);assert.equal(e.problems.length,0);
+    assert.equal(automaticPlan(media,null,e.completed,e.generation,null,{...options,observedEpisodes:e.observed}).patch.status,'COMPLETED');
+  }
+  const group=cases[1]!,missing=mappedEvidence(group[1].filter(e=>e.episode!==2),group[0],group[2]);
+  assert.notEqual(automaticPlan(group[2],null,missing.completed,0,null,{...options,observedEpisodes:missing.observed}).patch.status,'COMPLETED');
+});
+
+test('full-history completion fixes a full-progress CURRENT entry while preserving manual holds and unrelated fields',()=>{
+  const complete={...options,observedEpisodes:new Set(Array.from({length:12},(_,i)=>i+1))};
+  assert.deepEqual(automaticPlan(fakeMedia(),fakeEntry(12),new Set(),0,null,complete).patch,{status:'COMPLETED'});
+  assert.deepEqual(automaticPlan(fakeMedia(),fakeEntry(12,{status:'COMPLETED'}),new Set(),0,null,complete).patch,{});
+  for(const status of ['PAUSED','DROPPED','REPEATING'] as const)assert.equal(automaticPlan(fakeMedia(),fakeEntry(3,{status}),new Set(),0,null,complete).blocked,true);
+  assert.equal(automaticPlan(fakeMedia(),fakeEntry(3),new Set(),0,'manual hold',complete).blocked,true);
+  const lists=automaticPlan(fakeMedia(),null,new Set(),0,null,{...complete,addDmmList:true,listAvailable:true}).patch;
+  assert.deepEqual(lists.customLists,['DMM TV']);assert.equal(lists.startedAt,undefined);assert.equal(lists.completedAt,undefined);
+});
 test('airing / unknown totals never auto-complete; planning advances; protected statuses hold', () => {
   for (const m of [fakeMedia(123,{status:'RELEASING'}),fakeMedia(123,{episodes:null})]) assert.equal(automaticPlan(m,null,new Set(Array.from({length:12},(_,i)=>i+1)),1,null,options).patch.status,'CURRENT');
   assert.equal(automaticPlan(fakeMedia(),fakeEntry(0,{status:'PLANNING'}),new Set([1]),1,null,options).patch.status,'CURRENT');
@@ -66,4 +113,32 @@ test('accepted 12 seed mappings are imported once, only mappings, never overwrit
   writeFileSync(resolve(root,'docs/anilist-match-100.json'),JSON.stringify({mappingReview:{status:'accepted_by_user'},mappings,rawHistory:'must not copy'}));
   const db=new Store(':memory:');assert.equal(importAccepted(db,root,'test'),12);assert.equal(db.mappings('test').filter(m=>m.state==='excluded').length,1);
   const m=db.mappings('test')[0]!;db.putMapping({...m,state:'held'});assert.equal(importAccepted(db,root,'test'),0);assert.equal(db.mappings('test')[0]?.state,'held');assert.equal(db.episodes('test').length,0);db.close();
+});
+
+test('start date comes from the mapped first episode, including offsets and grouped parts', () => {
+  const dated = (n: number, date: string | null, complete = true) => ({ ...ep(n, complete), date });
+  assert.equal(mappedEvidence([dated(1,'2025-01-02'),dated(2,'2025-01-01')],config,fakeMedia()).firstEpisodeCompletedOn,'2025-01-02');
+  const offset: Mapping = {...config,rule:{kind:'offset',offset:-6,min:7,max:12}};
+  assert.equal(mappedEvidence([dated(7,'2025-02-03')],offset,fakeMedia()).firstEpisodeCompletedOn,'2025-02-03');
+  const group: Mapping = {...config,rule:{kind:'explicit',groups:{1:[1,2,3]}}};
+  assert.equal(mappedEvidence([dated(1,'2025-01-01'),dated(2,'2025-01-03'),dated(3,'2025-01-02')],group,fakeMedia()).firstEpisodeCompletedOn,'2025-01-03');
+  for(const rows of [[dated(1,'2025-01-01'),dated(2,null),dated(3,'2025-01-02')],[dated(1,'2025-01-01'),dated(2,'2025-01-03',false),dated(3,'2025-01-02')]]) {
+    assert.equal(mappedEvidence(rows,group,fakeMedia()).firstEpisodeCompletedOn,null);
+  }
+  assert.equal(mappedEvidence([dated(1,'2025-02-30')],config,fakeMedia()).firstEpisodeCompletedOn,null);
+});
+
+test('automatic sync fills empty start dates, backfills completed entries, and preserves existing/partial dates and protected states', () => {
+  const dates = {...options,firstEpisodeCompletedOn:'2025-01-02'};
+  const blank = {year:null,month:null,day:null};
+  assert.deepEqual(automaticPlan(fakeMedia(),null,new Set([1]),1,null,dates).patch.startedAt,{year:2025,month:1,day:2});
+  const done = fakeEntry(12,{status:'COMPLETED',startedAt:blank});
+  assert.deepEqual(automaticPlan(fakeMedia(),done,new Set([1]),1,null,dates).patch,{startedAt:{year:2025,month:1,day:2}});
+  assert.ok(!('startedAt' in automaticPlan(fakeMedia(),fakeEntry(),new Set([1,11]),1,null,dates).patch));
+  assert.ok(!('startedAt' in automaticPlan(fakeMedia(),fakeEntry(10,{startedAt:{year:2025,month:null,day:null}}),new Set([1]),1,null,dates).patch));
+  assert.ok(!('startedAt' in automaticPlan(fakeMedia(),fakeEntry(10,{startedAt:blank}),new Set([2]),1,null,dates).patch));
+  assert.ok(!('startedAt' in automaticPlan(fakeMedia(),done,new Set([1]),1,null,{...dates,firstEpisodeCompletedOn:null}).patch));
+  assert.ok(!('startedAt' in automaticPlan(fakeMedia(),{...done,completedAt:{year:2024,month:12,day:31}},new Set([1]),1,null,dates).patch));
+  assert.ok(automaticPlan(fakeMedia(),fakeEntry(10,{status:'PAUSED',startedAt:blank}),new Set([1]),1,null,dates).blocked);
+  assert.ok(detectManual({before:fakeEntry(),hold:null,generation:1},fakeEntry(10,{startedAt:blank})));
 });

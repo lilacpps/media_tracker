@@ -1,6 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { SafeError, positiveId, type Entry, type Media, type Patch, type Target, type Viewer } from '../../core/model.js';
-const mediaFields = `id type title { native romaji english } episodes status format seasonYear synonyms siteUrl`;
+const mediaFields = `id type title { native romaji english } episodes duration status format seasonYear synonyms siteUrl`;
 const entryFields = `id mediaId progress status private customLists updatedAt score startedAt { year month day } completedAt { year month day }`;
 function entry(raw: any): Entry | null {
   if (!raw) return null;
@@ -12,7 +12,7 @@ function entry(raw: any): Entry | null {
 function media(raw: any): Media {
   if (!raw || raw.type !== 'ANIME' || !raw.title || raw.episodes !== null && (!Number.isInteger(raw.episodes) || raw.episodes < 1)) throw new SafeError('ANILIST_MEDIA_SCHEMA');
   return { id: positiveId(raw.id), type: 'ANIME', title: raw.title, episodes: raw.episodes, status: raw.status, format: raw.format,
-    seasonYear: raw.seasonYear, synonyms: raw.synonyms, siteUrl: raw.siteUrl };
+    seasonYear: raw.seasonYear, synonyms: raw.synonyms, siteUrl: raw.siteUrl, duration: Number.isFinite(raw.duration)&&raw.duration>0?raw.duration:undefined };
 }
 export class AniList implements Target {
   private token: string | null = null;

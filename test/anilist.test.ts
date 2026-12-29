@@ -11,6 +11,16 @@ test('adapter sends precise update patch with entry id; no scores/notes/private/
   assert.ok(!/score|private|notes|repeat|startedAt|completedAt/.test(requests[0].query));
   await api.patch(123,null,{});assert.equal(requests.length,1);
 });
+
+test('start-date-only backfill sends FuzzyDateInput without progress, status or completion date',async()=>{
+  let body:any;
+  const api=new AniList((async(_url,init)=>{body=JSON.parse(init!.body as string);return response({data:{SaveMediaListEntry:{id:456}}});}) as typeof fetch,0);
+  api.setToken('synthetic-token');
+  await api.patch(123,fakeEntry(12,{status:'COMPLETED'}),{startedAt:{year:2025,month:1,day:2}});
+  assert.deepEqual(body.variables,{mediaId:123,id:456,startedAt:{year:2025,month:1,day:2}});
+  assert.ok(body.query.includes('$startedAt:FuzzyDateInput'));
+  assert.ok(!/\$(?:progress|status|completedAt|private|score)/.test(body.query));
+});
 test('HTTP 200 GraphQL errors, 401, invalid token, network, null data and 429 are failures',async()=>{
   for(const [r,code] of [
     [response({errors:[{message:'synthetic'}],data:{Viewer:{id:77}}}),'ANILIST_GRAPHQL'],

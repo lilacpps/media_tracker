@@ -74,8 +74,10 @@ export function makeServer(service: Service, oauth: OAuth, csrf = randomBytes(32
         case '/api/search': result = await service.search(body); break;
         case '/api/list': result = await service.list(); break;
         case '/api/manual': result = await service.manualPlan(body); break;
+        case '/api/complete-plan': result = await service.confirmedCompletionPlan(body); break;
         case '/api/resume': result = await service.resume(body); break;
         case '/api/mappings': result = service.mappings(); break;
+        case '/api/resolve': result = await service.resolveMappings(body); break;
         case '/api/mapping': result = await service.setMapping(body); break;
         case '/api/export': result = service.exportUnresolved(); break;
         default: return send(res, 404, { error: 'NOT_FOUND' });
